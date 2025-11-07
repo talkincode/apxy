@@ -1,11 +1,11 @@
 [package]
 name = "apxy"
-version = "0.1.0"
+version = "1.0.1"
 edition = "2021"
 authors = ["apxy contributors"]
 description = "A simple reverse proxy with URL parameter or header authentication"
 license = "MIT"
-repository = "https://github.com/YOUR_USERNAME/apxy"
+repository = "https://github.com/talkincode/apxy"
 readme = "README.md"
 keywords = ["proxy", "reverse-proxy", "authentication"]
 categories = ["command-line-utilities", "web-programming"]
