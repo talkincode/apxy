@@ -1,0 +1,26 @@
+[package]
+name = "apxy"
+version = "0.1.0"
+edition = "2021"
+authors = ["apxy contributors"]
+description = "A simple reverse proxy with URL parameter or header authentication"
+license = "MIT"
+repository = "https://github.com/YOUR_USERNAME/apxy"
+readme = "README.md"
+keywords = ["proxy", "reverse-proxy", "authentication"]
+categories = ["command-line-utilities", "web-programming"]
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+hyper = { version = "1", features = ["full"] }
+hyper-util = { version = "0.1", features = ["full"] }
+http-body-util = "0.1"
+clap = { version = "4", features = ["derive"] }
+tower = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
