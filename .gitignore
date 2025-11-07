@@ -14,3 +14,7 @@ Cargo.lock
 # OS
 .DS_Store
 Thumbs.db
+
+# Test scripts
+test_target_formats.sh
+manual_test.sh

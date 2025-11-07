@@ -22,22 +22,22 @@ cargo install apxy
 
 ```bash
 # Linux/macOS ARM64
-curl -L https://github.com/YOUR_USERNAME/apxy/releases/latest/download/apxy-aarch64-unknown-linux-musl -o apxy
+curl -L https://github.com/talkincode/apxy/releases/latest/download/apxy-aarch64-unknown-linux-musl -o apxy
 chmod +x apxy
 sudo mv apxy /usr/local/bin/
 
 # Linux AMD64
-curl -L https://github.com/YOUR_USERNAME/apxy/releases/latest/download/apxy-x86_64-unknown-linux-musl -o apxy
+curl -L https://github.com/talkincode/apxy/releases/latest/download/apxy-x86_64-unknown-linux-musl -o apxy
 chmod +x apxy
 sudo mv apxy /usr/local/bin/
 
 # macOS ARM64
-curl -L https://github.com/YOUR_USERNAME/apxy/releases/latest/download/apxy-aarch64-apple-darwin -o apxy
+curl -L https://github.com/talkincode/apxy/releases/latest/download/apxy-aarch64-apple-darwin -o apxy
 chmod +x apxy
 sudo mv apxy /usr/local/bin/
 
 # macOS AMD64
-curl -L https://github.com/YOUR_USERNAME/apxy/releases/latest/download/apxy-x86_64-apple-darwin -o apxy
+curl -L https://github.com/talkincode/apxy/releases/latest/download/apxy-x86_64-apple-darwin -o apxy
 chmod +x apxy
 sudo mv apxy /usr/local/bin/
 ```
@@ -47,10 +47,20 @@ sudo mv apxy /usr/local/bin/
 ### Basic Proxy (No Authentication)
 
 ```bash
+# Full URL format
 apxy --target http://localhost:3000
+
+# Shorthand: just port number
+apxy --target 3000
+
+# Shorthand: with colon
+apxy --target :3000
+
+# Shorthand: localhost with port
+apxy --target localhost:3000
 ```
 
-This will start a proxy on port 8080 that forwards all requests to `http://localhost:3000`.
+All the above commands will proxy to `http://localhost:3000`. This will start a proxy on port 8080 that forwards all requests.
 
 ### With Authentication
 
@@ -89,14 +99,25 @@ apxy \
 
 ## Command Line Options
 
-```
+```text
 Options:
   -p, --port <PORT>              Port to listen on [default: 8080]
-  -t, --target <TARGET>          Target URL to proxy to
+  -t, --target <TARGET>          Target URL to proxy to (supports shorthand: port, :port, localhost:port, or full URL)
   -a, --auth-token <AUTH_TOKEN>  Authentication token
   -h, --help                     Print help
   -V, --version                  Print version
 ```
+
+### Target Format Examples
+
+The `--target` parameter supports various formats for convenience:
+
+- **Port only**: `3000` → `http://localhost:3000`
+- **With colon**: `:3000` → `http://localhost:3000`
+- **Host:port**: `localhost:3000` → `http://localhost:3000`
+- **Full URL**: `http://localhost:3000` → `http://localhost:3000`
+- **Remote**: `example.com:8080` → `http://example.com:8080`
+- **HTTPS**: `https://api.example.com` → `https://api.example.com`
 
 ## Use Cases
 
@@ -108,7 +129,7 @@ Options:
 ## Building from Source
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/apxy
+git clone https://github.com/talkincode/apxy
 cd apxy
 cargo build --release
 ```
