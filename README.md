@@ -12,13 +12,23 @@ A simple, lightweight reverse proxy with URL parameter or header authentication.
 
 ## Installation
 
+### Quick Install (Recommended)
+
+Install with a single command using our installation script:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/talkincode/apxy/main/install.sh | bash
+```
+
+This will automatically detect your OS and architecture, download the latest release, and install it to `/usr/local/bin`.
+
 ### Via Cargo
 
 ```bash
 cargo install apxy
 ```
 
-### Via curl (Quick Install)
+### Manual Installation via curl
 
 ```bash
 # Linux/macOS ARM64

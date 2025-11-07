@@ -43,27 +43,27 @@ fn full<T: Into<Bytes>>(chunk: T) -> BoxBody {
 /// Normalize target URL from various shorthand formats
 fn normalize_target(target: &str) -> String {
     let target = target.trim();
-    
+
     // If it already starts with http:// or https://, return as is
     if target.starts_with("http://") || target.starts_with("https://") {
         return target.to_string();
     }
-    
+
     // If it's just a port number (e.g., "3000")
     if target.parse::<u16>().is_ok() {
         return format!("http://localhost:{}", target);
     }
-    
+
     // If it starts with : (e.g., ":3000")
     if target.starts_with(':') {
         return format!("http://localhost{}", target);
     }
-    
+
     // If it's localhost:port or 127.0.0.1:port format (no protocol)
     if !target.contains("://") {
         return format!("http://{}", target);
     }
-    
+
     // Default: assume it's meant to be http
     format!("http://{}", target)
 }
@@ -114,7 +114,7 @@ async fn handle_request(
         .path_and_query()
         .map(|pq| pq.as_str())
         .unwrap_or("/");
-    
+
     let target_url = format!("{}{}", target.trim_end_matches('/'), path_and_query);
 
     // Create client request
@@ -124,9 +124,7 @@ async fn handle_request(
     let (parts, body) = req.into_parts();
     let body_bytes = body.collect().await?.to_bytes();
 
-    let mut proxy_req = Request::builder()
-        .method(parts.method)
-        .uri(&target_url);
+    let mut proxy_req = Request::builder().method(parts.method).uri(&target_url);
 
     // Copy headers
     for (key, value) in parts.headers.iter() {
@@ -142,12 +140,12 @@ async fn handle_request(
         Ok(response) => {
             let (parts, body) = response.into_parts();
             let body_bytes = body.collect().await?.to_bytes();
-            
+
             let mut builder = Response::builder().status(parts.status);
             for (key, value) in parts.headers.iter() {
                 builder = builder.header(key, value);
             }
-            
+
             Ok(builder.body(full(body_bytes)).unwrap())
         }
         Err(_) => Ok(Response::builder()
@@ -160,7 +158,7 @@ async fn handle_request(
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
-    
+
     // Normalize target URL to support shorthand formats
     let target = normalize_target(&args.target);
 
